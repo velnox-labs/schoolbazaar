@@ -1216,7 +1216,7 @@
             <div class="w-9 h-9 rounded-full flex items-center justify-center text-blue-600 font-bold" style="background: var(--bg-blue);">i</div>
             <div class="text-left">
               <p class="text-[14px] font-extrabold text-main">About App</p>
-              <p class="text-[11.5px] text-sub">Version 1.4.0</p>
+              <p class="text-[11.5px] text-sub">Version 1.5.0</p>
             </div>
           </div>
           <span class="text-sub text-lg">›</span>
@@ -1377,7 +1377,7 @@
           <div class="w-10 h-10 rounded-xl flex items-center justify-center text-blue-600 font-extrabold" style="background: var(--bg-blue);">i</div>
           <div class="text-left">
             <p class="text-[14px] font-extrabold text-main">About App</p>
-            <p class="text-[11px] text-sub">Version 1.4.0</p>
+            <p class="text-[11px] text-sub">Version 1.5.0</p>
           </div>
         </div>
         <span class="text-sub text-lg">›</span>
@@ -2639,7 +2639,7 @@
         box.innerHTML = `
           <div class="text-center py-2">
             <p class="text-[20px] font-extrabold text-main">Weight<span class="text-brand">Tracker</span></p>
-            <p class="text-[12px] text-sub mt-1">Version 1.4.0</p><p class="text-[11px] text-muted">Screen: ${window.innerWidth} × ${window.innerHeight}</p><p class="text-[11.5px] text-sub mt-3 text-left">Your data is saved only in this browser. Nothing is sent to a server. Clearing browser data deletes it, so take a backup.</p><p class="text-[11.5px] text-sub mt-2 text-left">BMI and calorie figures are general estimates, not medical advice.</p>
+            <p class="text-[12px] text-sub mt-1">Version 1.5.0</p><p class="text-[11px] text-muted">Screen: ${window.innerWidth} × ${window.innerHeight}</p><p class="text-[11.5px] text-sub mt-3 text-left">Your data is saved only in this browser. Nothing is sent to a server. Clearing browser data deletes it, so take a backup.</p><p class="text-[11.5px] text-sub mt-2 text-left">BMI and calorie figures are general estimates, not medical advice.</p>
             <button onclick="closeModal()" class="mt-4 px-6 py-2 rounded-full bg-brand text-white text-[13px] font-bold">Close</button>
           </div>
         `;
@@ -3193,15 +3193,6 @@
       renderFullHistory();
     });
 
-    // ==================== FULL SCREEN ====================
-    // Hides the phone's status and navigation bars; browsers only allow this after a tap
-    document.addEventListener('click', (e) => {
-      const el = document.documentElement;
-      if (!window.matchMedia('(pointer: coarse)').matches || document.fullscreenElement || !el.requestFullscreen) return;
-      if (e.target.closest('input, select, label')) return;
-      el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
-    });
-
     // ==================== INSTALL ====================
     // Manifest is built here so the whole app stays in this one file
     if (location.protocol.startsWith('http')) {
@@ -3210,7 +3201,7 @@
       const page = location.origin + location.pathname;
       document.getElementById('app-manifest').href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify({
         id: page, start_url: page, scope: new URL('./', page).href,
-        name: 'WeightTracker', short_name: 'WeightTracker', display: 'fullscreen', display_override: ['fullscreen', 'standalone'],
+        name: 'WeightTracker', short_name: 'WeightTracker', display: 'standalone',
         background_color: '#FDF8F3', theme_color: '#1B8E46',
         icons: [icon(document.getElementById('app-icon').href, 192, 'any'), icon(big, 512, 'any'), icon(big, 512, 'maskable')]
       }));
